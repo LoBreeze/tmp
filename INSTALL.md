@@ -2,15 +2,17 @@
 
 > 适用 agent：**Codex CLI** / **Claude Code**
 > Skill 仓库：`git@192.168.2.101:haoxin.wang/skills.git`
-> 分发产物：`hardware-schematic-review.zip`（解压后是一个 **干净** 的 `hardware-schematic-review/` 目录，里面就是 `SKILL.md` + `harness/` + `references/`，无 `__MACOSX/`、`.DS_Store`、`__pycache__`）
+> 分发产物：`hardware-schematic-review.zip`（解压后是一个 **干净** 的 `hardware-schematic-review/` 目录，里面就是 `SKILL.md` + `harness/` + `references/`）
 
 skill 的装载约定是 **目录扫描**：
 
-| Agent | skill 安装位置 |
-|---|---|
-| Codex CLI | `~/.codex/skills/<name>/SKILL.md` |
-| Claude Code（用户级，所有项目可用） | `~/.claude/skills/<name>/SKILL.md` |
+
+| Agent                    | skill 安装位置                                 |
+| ------------------------ | ------------------------------------------ |
+| Codex CLI                | `~/.codex/skills/<name>/SKILL.md`          |
+| Claude Code（用户级，所有项目可用）  | `~/.claude/skills/<name>/SKILL.md`         |
 | Claude Code（项目级，仅当前项目可用） | `<project>/.claude/skills/<name>/SKILL.md` |
+
 
 > 装好后**必须新开一个会话**，agent 才会扫到新 skill。当前会话装了用不了。
 
@@ -36,10 +38,12 @@ ssh -T git@192.168.2.101
 
 两种方式，按场景选：
 
-| 场景 | 推荐方式 |
-|---|---|
-| 只想装来用、不打算改 / 跟进更新 | **方式 A：只下 zip** |
+
+| 场景                       | 推荐方式               |
+| ------------------------ | ------------------ |
+| 只想装来用、不打算改 / 跟进更新        | **方式 A：只下 zip**    |
 | 后续要 `git pull` 升级、或要参与维护 | **方式 B：git clone** |
+
 
 ### 方式 A · 只下 zip
 
@@ -130,11 +134,13 @@ ln -sfn /tmp/hardware-schematic-review ~/.codex/skills/hardware-schematic-review
 
 ### 3.1 用户级 vs 项目级，怎么选？
 
-| 场景 | 选哪个 |
-|---|---|
-| 你在多个不同项目里都想用这个 skill | **用户级** `~/.claude/skills/` |
-| skill 只服务某一个 repo（比如某硬件项目仓库），不想污染别的项目 | **项目级** `<project>/.claude/skills/` |
-| 想给团队同事一起用（随项目仓库走） | **项目级** + 把 `.claude/skills/` 提交到该 repo |
+
+| 场景                                    | 选哪个                                     |
+| ------------------------------------- | --------------------------------------- |
+| 你在多个不同项目里都想用这个 skill                  | **用户级** `~/.claude/skills/`             |
+| skill 只服务某一个 repo（比如某硬件项目仓库），不想污染别的项目 | **项目级** `<project>/.claude/skills/`     |
+| 想给团队同事一起用（随项目仓库走）                     | **项目级** + 把 `.claude/skills/` 提交到该 repo |
+
 
 > 同一台机器、同一个 skill 同时存在用户级和项目级时，Claude Code 通常以**项目级优先**。
 
@@ -196,6 +202,7 @@ git commit -m "Vendor hardware-schematic-review skill"
 ```
 
 预期 agent 能：
+
 1. 在 skill 列表里报告找到 `hardware-schematic-review`；
 2. 读出 SKILL.md 顶部那段关于 Planner / Checker 角色路由的简介。
 
