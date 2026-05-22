@@ -1,5 +1,11 @@
 # hardware-schematic-review · 安装与装载
 
+
+
+
+
+
+
 > 适用 agent：**Codex CLI** / **Claude Code**
 > Skill 仓库：`git@192.168.2.101:haoxin.wang/skills.git`
 > 分发产物：`hardware-schematic-review.zip`（解压后是一个 **干净** 的 `hardware-schematic-review/` 目录，里面就是 `SKILL.md` + `harness/` + `references/`）
